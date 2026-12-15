@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffca16">
+  <title data-zh="DUST ｜ 第一个纯视觉的5v5 CS2 Agent">DUST | Our First Vision-Only 5v5 CS2 Agent</title>
+  <meta name="description" content="Meet DUST, our first five-agent CS2 team trained to play from the screen alone. Watch 5v5 highlights and see how we later added sound, a shared map and team coordination." data-zh-content="我们用纯视觉模型组建了第一支 CS2 五人队 DUST。五个 AI 各看自己的游戏画面，独立操作键鼠。看 5v5 比赛集锦，了解后来加入的听声定位、态势地图和队内分工。">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/squad.webp">
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('cs-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <script defer src="reader.js"></script>
+</head>
+<body id="top">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol viewBox="0 0 24 24" id="play"><path fill="currentColor" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" d="m6.8 4 13 8-13 8z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="book"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol viewBox="0 0 24 24" id="moon"><path d="M20.8 14.4a9.2 9.2 0 0 1-11.4-11.3 9.2 9.2 0 1 0 11.4 11.3z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m10 8h-2M12 22v-2M2 12h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="download"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="list"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+ <symbol viewBox="0 0 24 24" id="menu"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+ <symbol viewBox="0 0 24 24" id="close"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="clock"><circle cx="12" cy="12" r="9.3"/><path d="M12 6.8v5.7l3.4 2.1"/></symbol>
+</svg>
+<a href="#article" class="skip" data-zh="跳到正文">Skip to article</a>
+<header class="mast">
+ <div class="wrap head-inner">
+  <a class="brand" href="#top" aria-label="DUST home" data-zh-label="DUST 首页"><img src="assets/mark.svg" width="48" height="42" alt=""><span>DUST</span></a>
+  <nav id="links" aria-label="Main navigation" data-zh-label="主导航">
+   <a href="#replay" data-zh="实战集锦">Highlights</a><a href="#start" data-zh="项目概览">Overview</a><a href="#system" data-zh="关键技术">How it works</a><a href="#results" data-zh="版本战绩">Versions</a>
+  </nav>
+  <div class="languages" role="group" aria-label="Language" data-zh-label="语言" hidden>
+   <button type="button" lang="zh-CN" aria-pressed="false">中文</button>
+   <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
+  <button class="icon-btn theme" aria-label="Switch to dark mode"><svg class="ic"><use href="#moon"/></svg></button>
+  <button class="icon-btn mobile-menu" aria-label="Open menu" aria-controls="links" aria-expanded="false"><svg class="ic"><use href="#menu"/></svg></button>
+ </div>
+ <div class="progress"></div>
+</header>
+<main>
+ <div class="hero">
+  <img class="squad" width="1984" height="793" fetchpriority="high" src="assets/squad.webp" alt="Five robots in blue headsets run out of an alley on Dust II." data-zh-alt="五个戴着蓝色耳机的小机器人从沙城巷口跑出来">
+  <div class="wrap hero-inner">
+   <div class="edition"><span class="wordmark">DUST</span><i></i><div lang="en"><b>D</b>istributed <b>U</b>nits, <b>S</b>hared <b>T</b>actics</div></div>
+   <h1><span class="tagline" data-zh="第一个{0}的">Our First <em data-zh="纯视觉{0}">Vision-Only<svg viewBox="0 0 184 16" aria-hidden="true"><path fill="currentColor" d="M0 10C42 1 143 -2 183 4L172 8 180 10Q79 6 12 16L15 13 3 15 7 11Z"/></svg></em></span><span lang="en">5v5 CS2 Agent</span></h1>
+   <p data-zh="这是我们第一次让五个 AI 组队打 CS2。{0}每个 AI 只看自己的屏幕，独立操作键鼠。">Five AI agents play CS2 as a team.<br> Each controls its own keyboard and mouse using only what it sees on its screen.</p>
+   <div class="actions">
+    <a class="action watch" href="#replay" data-seek="0" data-source="human" data-zh="{0}线上集锦{1}"><svg class="ic"><use href="#play"/></svg>Watch clips<small>01:20</small></a>
+    <a class="action read" href="#article" data-zh="{0}阅读正文"><svg class="ic"><use href="#book"/></svg>Read article</a>
+   </div>
+  </div>
+ </div>
+ <section class="wrap screening" id="replay" aria-labelledby="replay-title">
+  <div class="screen-head">
+   <h2 id="replay-title" data-zh="{0}实战集锦"><svg viewBox="0 0 54 48" class="film-icon" aria-hidden="true">
+    <g stroke="#141418" stroke-width="2.8" stroke-linejoin="round" transform="rotate(-5 27 24)">
+     <rect x="5" y="18" width="43" height="26" rx="4" fill="#ffce19"/>
+     <path fill="#141418" d="M5 19h43v5H5z"/>
+     <path fill="#fff" d="m5 18-1-7 42-8 1 7z"/>
+     <path fill="#141418" d="m10 16 4-7 5-1-4 7zm13-2 4-8 5-1-4 8zm13-3 4-7 5-1-4 7z"/>
+     <path fill="#141418" d="m23 29 8 4.5-8 4.5z"/>
+    </g></svg>Highlights</h2>
+   <div class="film-tabs" role="group" aria-label="Choose an opponent" data-zh-label="选择对手">
+    <button data-film="human" aria-controls="human" aria-pressed="true" data-zh="线上对真人 {0}">Online vs. players <small>01:20</small></button>
+    <button data-film="computer" aria-controls="computer" aria-pressed="false" data-zh="离线对电脑人 {0}">Offline vs. bots <small>02:24</small></button>
+   </div>
+   <a class="download" href="#replay"><svg class="ic"><use href="#download"/></svg>Download</a>
+  </div>
+  <div class="screen">
+   <div class="stage">
+    <video id="human" controls playsinline preload="none" width="1280" height="720" data-duration="01:20" poster="media/online.webp" src="media/online-en.mp4" data-zh-src="media/online.mp4" aria-label="DUST online against human players, five clips" data-zh-label="DUST 线上对真人，五段比赛集锦"></video>
+    <video id="computer" controls playsinline preload="none" width="1280" height="720" data-duration="02:24" poster="media/poster.webp" src="media/reel-en.mp4" data-zh-src="media/reel.mp4" aria-label="DUST offline against Expert bots, thirteen clips" hidden data-zh-label="DUST 离线对专家电脑人，十三段比赛集锦"></video>
+    <button class="bigplay" aria-label="Play highlights" hidden><svg class="ic"><use href="#play"/></svg></button>
+    <span class="on-film">01:20</span>
+   </div>
+   <div class="playlist">
+    <div class="queue-title" data-zh="{0}片段目录 {1}"><svg class="ic"><use href="#list"/></svg>Chapters <span id="counter">01 / 05</span></div>
+    <div id="chapters" role="group" aria-label="Choose a chapter" data-zh-label="选择视频片段"></div>
+   </div>
+  </div>
+  <div class="caption" data-caption="human">
+   <p data-zh="五段录像都来自官方线上匹配，对手是真人。{0} 看防守拿下第一分，{1} 看进攻拿下第一分。">All five clips come from official matchmaking against human players. Watch DUST win its first round on defense at <a href="#replay" data-source="human" data-seek="0">00:00</a> and on offense at <a href="#replay" data-source="human" data-seek="14">00:14</a>.</p>
+   <p data-zh="{0} 和 {1} 两段都没拍到回合结束。{2}显示，两次都是一名 AI 在同一回合拿到「五杀」。">The clips at <a href="#replay" data-source="human" data-seek="40">00:40</a> and <a href="#replay" data-source="human" data-seek="62">01:02</a> cut off before the rounds end. The <a href="#replay" data-source="human" data-seek="74" data-zh="片尾的比赛记录">match logs at the end</a> confirm that in each round, one agent eliminated all five opponents.</p>
+  </div>
+  <p class="caption" data-caption="computer" hidden data-zh="这 13 段的对手都是最高难度的电脑人。{0} 是早期只打十个回合的测试，其余来自完整的五对五比赛。{1} 起，五名队员的画面会一起出现。">All 13 clips are against bots on Expert, the highest difficulty. The clip at <a href="#replay" data-seek="12">00:12</a> comes from an early ten-round test. The rest are from full 5v5 matches. At <a href="#replay" data-seek="104">01:44</a>, you can see all five screens in sync.</p>
+ </section>
+ <div class="reading wrap" id="article">
+  <aside>
+   <div class="toc">
+    <strong data-zh="{0}文章目录"><svg class="ic"><use href="#list"/></svg>On this page</strong>
+    <nav aria-label="On this page" data-zh-label="文章目录">
+     <a href="#start" data-zh="项目概览">Overview</a>
+     <a href="#system" data-zh="关键技术">How it works</a>
+     <a class="sub" href="#sound" data-zh="听声定位">Locating sounds</a>
+     <a class="sub" href="#slam" data-zh="SLAM 定位">SLAM</a>
+     <a class="sub" href="#map" data-zh="态势地图">Shared map</a>
+     <a class="sub" href="#harness" data-zh="分层 Harness">Team coordination</a>
+     <a href="#results" data-zh="版本战绩">Versions</a>
+    </nav>
+   </div>
+  </aside>
+  <article>
+   <section id="start">
+    <div class="byline" data-zh="DUST 开发手记 {0} {1}">DUST Dev Notes<span> / </span><time datetime="2026-12-15" data-zh="2026.12.15">Dec 15, 2026</time></div>
+    <h2 data-zh="五块屏幕，一张队内地图">Five screens, one shared map</h2>
+    <p data-zh="{0} 是我们在《反恐精英 2》（CS2）里组建的五人 AI 队。队名取自 {1} 的首字母。"><strong>DUST</strong> is our five-agent team in Counter-Strike 2 (CS2). Its name stands for <span lang="en">Distributed Units, Shared Tactics</span>.</p>
+    <p data-zh="最初，五名队员各自只看第一人称画面。模型每次收到一张截图，就决定按哪些键、鼠标往哪儿移。后来，我们让队员听游戏里的声音，把各自看到和听到的线索标在同一张地图上。">At first, each agent saw only its own first-person view. With every frame, the model chose which keys to press and how far to move the mouse. Later, we added game audio and a shared map where teammates could mark what they saw and heard.</p>
+    <details class="overview">
+     <summary data-zh="五人协作示意图">See how the five agents work together</summary>
+    <figure class="flow">
+     <figcaption data-zh="从五块屏幕到五套键鼠">From five screens to five sets of controls</figcaption>
+     <div class="five" aria-hidden="true">
+      <img src="assets/mark.svg" alt=""><img src="assets/mark.svg" alt=""><img src="assets/mark.svg" alt=""><img src="assets/mark.svg" alt=""><img src="assets/mark.svg" alt="">
+     </div>
+     <svg viewBox="0 0 500 40" class="wires" aria-hidden="true">
+      <path d="M50 0v6q0 12 12 12h376q12 0 12-12V0M150 0v18M350 0v18M250 0v40"/>
+      <circle cx="250" cy="18" r="6" fill="#ffce19"/>
+     </svg>
+     <div class="shared"><strong data-zh="全队共用的态势地图">Shared team map</strong><span data-zh="谁在哪儿，谁看见或听见了什么">Positions, sightings and sounds</span></div>
+     <div class="branches"><div><strong data-zh="全队分工">Team roles</strong><span data-zh="每秒约 1 次">Once a second</span></div><div><strong data-zh="个人动作/观测">Observe and act</strong><span data-zh="每秒约 30 次">30 times a second</span></div></div>
+     <div class="output"><svg viewBox="0 0 72 36" aria-hidden="true"><rect x="1.5" y="7" width="46" height="27" rx="4" fill="#ffce19"/><path d="M8 14h2m5 0h2m5 0h2m5 0h2m5 0h2M8 21h2m5 0h2m5 0h2m5 0h2m5 0h2M15 27h16"/><rect x="53" y="3" width="17" height="31" rx="8" fill="white"/><path d="M61.5 8v5"/></svg><strong data-zh="每人一套键鼠">One keyboard and mouse per agent</strong></div>
+    </figure>
+    <p class="caption" data-zh="图中汇总了不同实验的分工方式。个人动作/观测每秒更新约 30 次，全队分工每秒约更新一次。">This diagram combines several experiments. Each agent observes and acts about 30 times a second. The team updates its assignments about once a second.</p>
+    </details>
+   </section>
+   <section id="system">
+    <h2 data-zh="从画面和声音到键鼠操作">How agents turn sights and sounds into actions</h2>
+    <p data-zh="游戏会提供队员自己的生命值、余额和装备信息。程序不读游戏内存，也拿不到墙后对手的坐标。对于画面外的敌人，队员得依靠声音、先前的目击记录和队友的消息来判断。">The game reports each agent's own health, money and equipment. DUST doesn't read game memory or get the coordinates of opponents behind walls. When someone is out of view, the agents rely on sounds, earlier sightings and reports from teammates.</p>
+    <h3 id="sound" data-zh="两名队员一起听声定位">Two agents hear the same footsteps</h3>
+    <p data-zh="看不见路口时，队员有时能先听见脚步。1 号根据左右声道的差别，能估出声音从哪边传来。可同一个路口可能在 1 号左边、2 号右边。两人得先把方向标在同一张地图上，才能缩小范围。">An agent can sometimes hear footsteps before it sees the intersection. Agent 1 compares the left and right audio channels to estimate the direction. The same sound might come from Agent 1's left and Agent 2's right. Plotting both directions on one map narrows down the source.</p>
+    <figure class="tech-demo" id="sound-demo" data-step="two" aria-label="Two teammates hear a sound at the same intersection" data-zh-label="两名队员在同一个路口听见声音的示意图">
+     <div class="demo-controls" role="group" aria-label="Compare sound reports" data-zh-label="切换声音线索">
+      <button data-state="one" aria-pressed="false" data-zh="一人听见">One listener</button>
+      <button data-state="two" aria-pressed="true" data-zh="两人听见">Two listeners</button>
+      <button data-state="late" aria-pressed="false" data-zh="六秒以后">6 sec later</button>
+     </div>
+     <svg viewBox="0 0 720 350" role="img" aria-label="The blue and orange cones show where each teammate thinks the sound came from. The dashed circle marks the likely source." data-zh-label="蓝色和橙色的扇形表示两名队员各自听到的方向。虚线圈表示对声源范围的估计。">
+      <defs>
+       <pattern id="floor-dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#193990" opacity=".16"/></pattern>
+       <pattern id="masonry" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M-3 3L3-3M0 22L22 0M19 25L25 19" stroke="#c4cde0" stroke-width="4"/></pattern>
+       <g id="corner" stroke="#171b26" stroke-width="3.4" stroke-linejoin="round">
+        <path fill="#171b26" d="M-4 25H142V64H210V146H96V184H-4"/>
+        <path fill="#e2e8f5" d="M-4 16H142V55H210V137H96V175H-4"/>
+        <path fill="url(#masonry)" d="M-4 16H142V55H210V137H96V175H-4" stroke="none"/>
+        <path fill="#171b26" d="M-4 283H53V323H220V354H-4"/>
+        <path fill="#e2e8f5" d="M-4 275H53V315H220V354H-4"/>
+       </g>
+       <g id="pin" stroke="#121319" stroke-width="4" stroke-linejoin="round">
+        <path d="M19-21l30-9-16 28z" fill="#121319"/>
+        <circle r="29" cy="4" fill="#121319"/><circle r="29" fill="currentColor"/>
+       </g>
+      </defs>
+      <rect width="720" height="350" fill="#f7f9ff"/><rect width="720" height="350" fill="url(#floor-dots)"/>
+      <use href="#corner"/><use href="#corner" transform="translate(720 0) scale(-1 1)"/>
+      <g stroke="#111827" stroke-width="3" fill="#fff">
+       <rect x="287" y="255" width="146" height="108" rx="6" fill="#dbe3f4"/>
+       <rect x="287" y="248" width="146" height="102" rx="6" fill="url(#masonry)"/>
+       <path d="M287 351V248h146v103" fill="none"/>
+      </g>
+      <g class="signal">
+       <path fill="#275be9" opacity=".24" d="M130 254L391 9Q448 23 493 104Z"/>
+       <path d="M130 254L449 55" stroke="#1a44d1" stroke-width="4" stroke-dasharray="11 7"/>
+       <g class="pair">
+        <path fill="#ffb000" opacity=".41" d="M590 254L329 9Q272 23 227 104Z"/>
+        <path d="M590 254L271 55" stroke="#bc5c09" stroke-width="4" stroke-dasharray="11 7"/>
+        <ellipse cx="360" cy="112" rx="67" ry="46" fill="#ffcb1b" fill-opacity=".64" stroke="#17191f" stroke-width="3" stroke-dasharray="6 5"/>
+        <g transform="translate(360 112)" fill="none" stroke="#17191f" stroke-width="5" stroke-linecap="round">
+         <circle r="5" fill="#17191f"/><path d="M-16-12Q-25 0-16 12M16-12Q25 0 16 12M-26-20Q-42 0-26 20M26-20Q42 0 26 20"/>
+        </g>
+       </g>
+      </g>
+      <use href="#pin" x="130" y="254" color="#1844d8"/>
+      <use href="#pin" transform="translate(590 254) scale(-1 1)" color="#ffcb1b"/>
+      <g text-anchor="middle" fill="#121319" font-size="27" font-weight="900">
+       <text x="130" y="264" fill="white">1</text><text x="590" y="264">2</text>
+       <text class="demo-one" x="360" y="211" data-zh="沿着这个方向">This way</text>
+       <text class="demo-two" x="360" y="211" data-zh="大概在这一带">Near here</text>
+       <text class="demo-late" x="360" y="211" data-zh="线索已过期">Expired</text>
+      </g>
+     </svg>
+     <figcaption aria-live="polite"><b data-zh="路口示意图">Sound</b><span data-state="one" hidden data-zh="1 号听见了声音。蓝色扇形里，远处和近处都说得通。">Agent 1 hears a sound. It could be near or far, anywhere in the blue cone.</span><span data-state="two" data-zh="两人几乎同时听见声音。两片扇形重叠的区域是可能的声源位置。">Both agents hear the sound at almost the same time. It likely came from where the cones overlap.</span><span data-state="late" hidden data-zh="六秒没听到新动静，地图已经删掉了这条声音记录。人有没有离开，队员还不知道。">Six seconds pass in silence. The marker expires, but the agents still don't know whether anyone has left.</span></figcaption>
+    </figure>
+    <h3 id="slam" data-zh="用 SLAM 修正位置偏差">Correcting position errors with SLAM</h3>
+    <p data-zh="要画出上面两条线，得先知道两名队员各自站在哪儿、面朝哪边。SLAM 的中文是「同时定位与建图」。游戏地图已经标出了墙壁和楼层，我们主要用它来定位。">To plot those directions, we need to know where each agent is and which way it faces. SLAM stands for simultaneous localization and mapping. The game map already shows walls and floors, so we use SLAM mainly to track each agent's position.</p>
+    <p data-zh="程序根据实际按过的键和鼠标转过的角度估算走过的路，再对照小地图和画面里的地标。比如，前进键一直按着，门框在画面里却纹丝不动，队员可能正顶着墙。">DUST estimates how far the agent has traveled from its keystrokes and mouse movements. It checks that estimate against the minimap and visible landmarks. If the agent holds the forward key and a door frame stays perfectly still, it may be walking into a wall.</p>
+    <p data-zh="小地图有时会慢几十到几百毫秒。假如它慢了 0.2 秒，就用这条记录修正 {0}的位置，再把之后的动作算进去。直接拿旧位置覆盖当前位置，正在跑的队员就会在图上突然往回跳。">The minimap can lag by tens or even hundreds of milliseconds. If it's 0.2 seconds behind, DUST corrects the position from <strong data-zh="0.2 秒前">0.2 seconds ago</strong>, then accounts for every move since. Using the old reading as the current position would make a running agent jump backward on the map.</p>
+    <figure class="tech-demo" id="slam-demo" data-step="now" aria-label="Correcting an agent's position on a street" data-zh-label="街道定位示意图">
+     <div class="demo-controls" role="group" aria-label="Steps in a position update" data-zh-label="查看定位的三个步骤">
+      <button data-state="guess" aria-pressed="false" data-zh="估算位置">Estimate</button>
+      <button data-state="fix" aria-pressed="false" data-zh="对照小地图">Check map</button>
+      <button data-state="now" aria-pressed="true" data-zh="补上这几步">Catch up</button>
+     </div>
+     <svg class="illustration" viewBox="0 0 720 403" role="img" aria-label="An agent walks to the right. The archway helps correct its earlier position. Adding the distance it has walked since gives its current position." data-zh-label="队员沿街向右走。用拱门修正旧位置，再把走过的那一段加回来。">
+      <defs>
+       <pattern id="shade" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V8" stroke="#171921" stroke-width="2" opacity=".2"/></pattern>
+       <pattern id="pavers" width="110" height="48" patternUnits="userSpaceOnUse"><path d="M0 0H110M0 24H110M34 0V24M89 24V48" fill="none" stroke="#ceaa74" stroke-width="2" opacity=".5"/></pattern>
+       <g id="shutter">
+        <path d="M0 0H46V61H0Z" fill="#2848bd"/><path stroke="#14214e" d="M23 0V60M5 10H18M28 10H41M5 17H18M28 17H41M5 24H18M28 24H41M5 31H18M28 31H41M5 38H18M28 38H41"/>
+        <path fill="#fff4cc" d="M-5 54H51V62H-5Z"/>
+       </g>
+       <g id="bot-head" stroke="#14151e" stroke-width="4.8" stroke-linejoin="round">
+        <path d="M-57 4V-11C-57-76 54-72 54-15V5" fill="#244ee2"/>
+        <path d="M-51-4Q-51-44-9-44H16Q55-44 55-5V10Q55 39 24 42H-17Q-51 39-51 12Z" fill="#fffdee"/>
+        <path d="M-43-18Q-33 31-3 32H42Q30 43-13 39Q-54 38-43-18" fill="#c9d6ee" stroke="none"/>
+        <rect x="-24" y="-24" width="80" height="54" rx="20" fill="#12141e"/>
+        <path d="M-16-6Q-15-17-3-17H23" fill="none" stroke="#393f53" stroke-linecap="round"/>
+        <path stroke="#ffd121" stroke-width="10" stroke-linecap="round" d="M5-4V11M36-4V11"/>
+        <rect x="-62" y="-13" width="26" height="42" rx="11" fill="#2153ec"/>
+        <path d="M-52-4V16" stroke="#87b6ff" stroke-linecap="round"/>
+        <path d="M-49 28Q-45 42-15 37" fill="none"/>
+        <rect x="-22" y="31" width="22" height="12" rx="6" fill="#ffd121"/>
+       </g>
+       <g id="runner" stroke="#14151e" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+        <ellipse cy="0" rx="87" ry="10" fill="#202333" opacity=".18" stroke="none"/>
+        <path d="M-10-73Q-44-86-83-80L-72-68-95-67Q-85-53-35-55Z" fill="#2051ee"/>
+        <path fill="#243c91" d="M-9-34L-48-17-54-33-25-56H14L48-32 38-10 20-11 25-26Z"/>
+        <path d="M-44-22L-58-17Q-92-44-68-50Q-59-53-44-29ZM27-19L44-19Q68-13 66-1H25Q18-6 27-19" fill="#fffdf3"/>
+        <path d="M24-6L65-6M-53-21L-75-42"/>
+        <path fill="#fffdf2" d="M-34-41Q-38-77-4-77Q19-73 17-41Q-6-31-34-41Z"/>
+        <path d="M-28-60Q-71-69-58-38L-42-39Q-51-50-31-45M12-62L39-46 55-59 42-70 35-63 14-76" fill="#264cd6"/>
+        <path fill="#ffce19" d="M-35-82Q-4-70 22-81L18-65Q-11-54-37-69Z"/>
+        <path d="M52-51Q74-66 58-73L42-70 39-58Z" fill="#fffdf3"/>
+        <use href="#bot-head" transform="translate(12 -115) rotate(9) scale(.85)"/>
+        <path d="M-102-38H-83M-116-52H-93M-94-26H-88" stroke-width="4"/>
+       </g>
+       <g id="old-spot" stroke="#181923" stroke-width="4">
+        <ellipse rx="33" ry="12" fill="#ffd22a"/><path d="M0 13V36"/>
+        <rect x="-84" y="33" width="168" height="50" rx="10" fill="#ffce21"/>
+        <text y="68" stroke="none" text-anchor="middle" data-zh="0.2 秒前">0.2 s ago</text>
+       </g>
+       <g id="estimate" stroke="#181923" stroke-width="4">
+        <path d="M0 0V45"/>
+        <rect x="-76" y="33" width="152" height="50" rx="10" fill="#1c46d5"/>
+        <text y="68" stroke="none" text-anchor="middle" fill="#fff" data-zh="估计位置">Estimate</text>
+       </g>
+      </defs>
+      <g stroke="#161926" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+       <rect x="-4" y="-4" width="728" height="288" fill="#9fcdff"/>
+       <path d="M280 72H464Q463 58 445 60Q447 36 415 43Q392 14 370 48Q354 47 348 61H314Z" fill="#fff" stroke="none"/>
+       <path d="M281 220V143H325V120H361V131H388V92H396V73H408V92H416V115H441V143H493V230" fill="#cddaeb" stroke="#68799e" stroke-width="2"/>
+       <path d="M468 192Q452 109 491 53L497 66Q469 114 487 192Z" fill="#ab7754"/>
+       <path fill="#237d79" d="M490 60Q441 14 397 46Q437 38 467 61Q423 51 406 90Q435 66 478 69Q453 71 452 103Q469 84 491 72L513 103 510 72 562 84Q552 55 510 54L541 20Q509 20 490 60Z"/>
+       <path d="M240 20Q326 115 559 28M246 47Q389 133 566 13" fill="none" stroke-width="2.2"/>
+       <path d="M262 218H547V252H262Z" fill="#d4b694"/>
+       <path d="M280 209H509V218H280M283 218H523V228H283M290 228H536V238H290" fill="#f6dfb4" stroke-width="2.4"/>
+       <path fill="#ffedc7" d="M-4 236H725V414H-4Z"/>
+       <path fill="url(#pavers)" d="M-4 237H725V403H-4Z" stroke="none"/>
+       <path fill="#d79f74" d="M-8 253H308L358 229V33L302 12H-8Z"/>
+       <path fill="#ffe8b8" d="M-6-9H307V250H-6Z"/>
+       <path d="M-6 23H306L356 43V56L306 40H-6Z" fill="#d69869"/>
+       <path d="M-6 16H309L359 35V48L307 30H-6Z" fill="#fff5cc"/>
+       <path fill="url(#shade)" d="M307 42V249L356 228V57Z" stroke="none"/>
+       <path fill="#d3956b" d="M96 250V149A90 90 0 0 1 276 149V250Z"/>
+       <path fill="#443b55" d="M113 250V149A73 73 0 0 1 259 149V250Z"/>
+       <path fill="#24243f" d="M143 250V155Q146 104 195 100Q246 100 259 160V250Z"/>
+       <path d="M113 146H96M186 60V77M123 86L135 98M249 86L238 98M259 146H276M96 203H113M259 193H276" fill="none"/>
+       <path d="M-8 224H96V251H-8M276 224H306V251H276" fill="#e7af79"/>
+       <path d="M-6 253L259 250 207 218 170 218 157 250" fill="#283451" opacity=".12" stroke="none"/>
+       <use href="#shutter" x="22" y="77"/>
+       <path d="M15 186H57M74 158H51M46 203H27M290 104L288 125" stroke="#c07a52" stroke-width="4"/>
+       <path fill="#dea777" d="M487 230V102L557 67V-6H727V252H540Z"/>
+       <path d="M533 251V84H603V29H726V252Z" fill="#fff0ce"/>
+       <path d="M530 93L481 115V99L530 75H606V85H530Z" fill="#f6d097"/>
+       <use href="#shutter" x="637" y="59"/>
+       <path d="M622 252V196H681V252Z" fill="#d19a64"/><path d="M623 197L680 251M680 197L623 251M614 195H689V206H614Z" fill="#ffdfaa"/>
+       <path d="M-5 251H114L65 274H-5M259 251H308L271 267H216M535 253H720V274H579Z" fill="url(#shade)" stroke="none"/>
+       <path d="M36 279H100M379 259H398M618 296H660M48 354H82M564 380H623" stroke="#ba8853" stroke-width="3"/>
+      </g>
+      <g data-state="guess" hidden>
+       <path d="M335 301H551" stroke="#1645d6" stroke-width="9" stroke-dasharray="15 9"/>
+       <use href="#old-spot" x="335" y="301"/><use href="#runner" x="551" y="301"/><use href="#estimate" x="551" y="301"/>
+      </g>
+      <g data-state="fix" hidden>
+       <use href="#runner" x="551" y="301" opacity=".36"/>
+       <path fill="#ffcc23" stroke="#151923" stroke-width="4" d="M310 292H255V276L218 301 255 326V310H310Z"/>
+       <use href="#old-spot" x="186" y="301"/>
+       <path d="M318 284L352 318M318 318L352 284" stroke="#b42519" stroke-width="9" stroke-linecap="round"/>
+       <path d="M186 172V267" stroke="#ffcb1b" stroke-width="5" stroke-dasharray="10 8"/>
+       <path d="M162 162a24 24 0 1 1 48 0q0 12-24 38-24-26-24-38" fill="#ffcb1b" stroke="#121319" stroke-width="4"/><circle cx="186" cy="162" r="9"/>
+      </g>
+      <g data-state="now">
+       <path d="M186 301H400" stroke="#1645d6" stroke-width="9" stroke-dasharray="15 9"/>
+       <path d="M293 286L319 301 293 316Z" fill="#1645d6"/>
+       <use href="#old-spot" x="186" y="301"/>
+       <use href="#runner" x="402" y="301"/>
+       <path d="M402 301V335" stroke="#151923" stroke-width="4"/>
+       <rect x="338" y="334" width="128" height="50" rx="10" fill="#1c46d5" stroke="#151923" stroke-width="4"/>
+       <text x="402" y="369" fill="white" text-anchor="middle" data-zh="现在">Now</text>
+      </g>
+     </svg>
+     <figcaption aria-live="polite"><b data-zh="定位示意图">Position</b><span data-state="guess" hidden data-zh="根据按键和转向，1 号估计自己刚走过蓝色虚线这一段。">Agent 1 uses its keystrokes and turns to estimate the path shown by the dashed blue line.</span><span data-state="fix" hidden data-zh="小地图晚了 0.2 秒。按图上的记录，1 号当时在拱门口，比红叉靠左。">The minimap is 0.2 seconds behind. It puts Agent 1 at the archway then, to the left of the red cross.</span><span data-state="now" data-zh="从拱门口算起，补上最近 0.2 秒走的几步，就能估出现在的位置。">Starting at the archway, add the last 0.2 seconds of movement to estimate where Agent 1 is now.</span></figcaption>
+    </figure>
+    <h3 id="map" data-zh="全局态势地图">A shared map for the whole team</h3>
+    <p data-zh="把队员的位置、目击记录、声音线索和烟雾遮挡标到同一张地图上，就得到了全队共用的{0}。位置还要记楼层。俯视图上重叠的两个人，可能一个在桥上，一个在桥下。">DUST combines teammates' positions, sightings, sounds and smoke cover on a <strong data-zh="态势地图">shared map</strong>. It also tracks elevation. Two players who overlap in a top-down view could be on different levels, one on a bridge and the other underneath.</p>
+    <p data-zh="下图中，1 号听见了脚步，3 号在另一个路口看见有人经过。切换时间，可以看到这两条记录先后消失。">Agent 1 hears footsteps while Agent 3 spots someone at another intersection. Step forward in time to see the two reports expire.</p>
+    <figure class="tech-demo" id="map-demo" data-step="fresh" aria-label="The team's shared map" data-zh-label="全队共用的态势地图示意图">
+     <div class="demo-controls" role="group" aria-label="Advance time without new reports" data-zh-label="假设没有新消息，切换地图时间">
+      <button data-state="fresh" aria-pressed="true" data-zh="刚刚">Now</button>
+      <button data-state="six" aria-pressed="false" data-zh="6 秒后">6 sec later</button>
+      <button data-state="twelve" aria-pressed="false" data-zh="12 秒后">12 sec later</button>
+     </div>
+     <svg class="illustration" viewBox="0 0 720 438" role="img" aria-label="Overhead view. Five blue numbers mark teammates. The dashed yellow circle marks a sound. The red diamond shows where an opponent was last seen." data-zh-label="俯视图。五个蓝色数字是队员，黄色虚线圈表示听到声音的区域，红色菱形表示最后一次看到对手的位置。">
+      <defs>
+       <pattern id="terrain" patternUnits="userSpaceOnUse" width="44" height="44"><path d="M44 0H0V44" stroke="#b99f7f" opacity=".37" fill="none" stroke-width="2"/><circle cx="22" cy="22" r="1.3" fill="#dbbd96"/></pattern>
+       <path id="roofs" d="M-5-5H128V49H78V174H-5ZM-5 237H49V384H175V449H-5ZM208-5H491V34H399V62H279V32H208ZM557-5H726V73H637V127H557ZM299 121H402V234H371V309H299V266H267V233H299ZM635 248H728V447H541V392H635ZM234 447V403H350V447Z"/>
+       <g id="crate" stroke="#2d2b32" stroke-width="3">
+        <rect width="44" height="44" y="5" fill="#774936"/><rect width="44" height="44" fill="#e9ac61"/>
+        <path d="M5 5L39 39M5 39L39 5" stroke-width="6" stroke="#975630"/>
+        <path d="M5 5H39V39H5Z" fill="none" stroke-width="2"/>
+       </g>
+       <g id="member" stroke="#13161e" stroke-linejoin="round">
+        <path d="M-10-25L0-44 10-25Z" fill="#13161e" stroke-width="3"/>
+        <circle cy="4" r="24" stroke-width="3.5" fill="#13161e"/>
+        <circle r="24" stroke-width="3.5" fill="#1b46dc"/>
+       </g>
+       <g id="seen">
+        <path d="M524 305L425 177 520 135Z" fill="#1b49d5" opacity=".15"/>
+        <path d="M524 305L475 160" stroke="#1b49d5" stroke-width="4" stroke-dasharray="9 8"/>
+        <path d="M475 88V157" stroke="#13161e" stroke-width="4"/>
+        <path d="M475 133L502 160 475 187 448 160Z" fill="#ff6551" stroke="#17191f" stroke-width="4"/>
+        <circle cx="475" cy="160" r="8" fill="#17191f"/>
+       </g>
+       <g id="eye-label" stroke="#17191f" stroke-width="3.5">
+        <rect width="141" height="52" x="405" y="48" rx="11" fill="#ff7765"/>
+        <path d="M418 74Q437 48 457 74Q437 100 418 74Z" fill="white"/><circle cx="437.5" cy="74" r="6" fill="#17191f"/>
+        <text x="469" y="84" stroke="none" data-zh="目击">Seen</text>
+       </g>
+      </defs>
+      <rect width="720" height="438" fill="#fff1d3"/><rect width="720" height="438" fill="url(#terrain)"/>
+      <g stroke="#161926" stroke-linejoin="round" stroke-width="3.5">
+       <use href="#roofs" transform="translate(8 11)" fill="#151927" opacity=".15"/>
+       <use href="#roofs" y="7" fill="#526583"/>
+       <use href="#roofs" fill="#dce6f5"/>
+       <use href="#roofs" fill="url(#shade)" stroke="none"/>
+       <path d="M32 10V150H-4M581 11V99H613V51H703M315 136H383V210H315ZM7 265H28V402H147M662 267V410H573" fill="none" stroke="#7c92b1" stroke-width="3"/>
+       <path d="M385 321H469V391H385Z" fill="#fbe4b9"/>
+       <path d="M385 331H469M385 341H469M385 351H469M385 361H469M385 371H469M385 381H469" stroke="#88684e" stroke-width="2.5"/>
+       <use href="#crate" x="67" y="186"/><use href="#crate" x="208" y="248"/>
+       <use href="#crate" x="587" y="249"/><use href="#crate" x="587" y="296"/>
+       <g transform="translate(352 88)" stroke="#65728d" stroke-width="3">
+        <path fill="#acb6cf" d="M-43 16Q-66 9-51-11Q-57-41-26-37Q-11-57 11-33Q39-39 39-17Q64-14 53 13Q51 31 26 26Q8 41-11 29Q-37 37-43 16Z"/>
+        <path fill="#edf0fa" d="M-46-6Q-50-31-30-28Q-8-54 8-25Q28-30 29-11Q50-7 42 7Q32 23 18 16Q5 31-17 15Q-43 23-46-6Z"/>
+        <path d="M18 16Q13 12 19 4M-30-28L-26-20" fill="none" stroke-linecap="round"/>
+       </g>
+      </g>
+      <text x="350" y="98" text-anchor="middle" font-size="25" data-zh="烟">Smoke</text>
+      <g data-state="fresh">
+       <path d="M115 306L198 166" stroke="#9f5900" stroke-dasharray="9 9" stroke-width="4"/>
+       <ellipse cx="198" cy="166" rx="69" ry="57" fill="#ffd32c" fill-opacity=".52" stroke="#17191f" stroke-width="3.5" stroke-dasharray="8 6"/>
+       <g fill="none" stroke="#191c23" stroke-width="6" stroke-linecap="round" transform="translate(198 166)">
+        <path d="M-15-12Q-24 0-15 12M15-12Q24 0 15 12M-27-23Q-44 0-27 23M27-23Q44 0 27 23"/>
+        <circle r="4" fill="#191c23"/>
+       </g>
+       <path d="M198 96V123" stroke="#17191f" stroke-width="4"/>
+       <rect x="128" y="48" width="140" height="52" rx="11" fill="#ffcd1a" stroke="#17191f" stroke-width="3.5"/>
+       <path d="M143 69H152L164 58V89L152 79H143Z" fill="#17191f"/><path d="M172 65Q180 74 172 83" stroke="#17191f" stroke-width="4" stroke-linecap="round" fill="none"/>
+       <text x="190" y="84" data-zh="声音">Heard</text>
+       <use href="#seen"/><use href="#eye-label"/>
+      </g>
+      <g data-state="six" hidden>
+       <use href="#seen" opacity=".48"/><use href="#eye-label" opacity=".7"/>
+      </g>
+      <use href="#member" transform="translate(115 306) rotate(31)"/>
+      <use href="#member" transform="translate(250 353) rotate(-50)"/>
+      <use href="#member" transform="translate(524 305) rotate(-19)"/>
+      <use href="#member" transform="translate(425 401)"/>
+      <use href="#member" transform="translate(650 184) rotate(-90)"/>
+      <g fill="white" text-anchor="middle">
+       <text x="115" y="316">1</text><text x="250" y="363">2</text><text x="524" y="315">3</text><text x="425" y="411">4</text><text x="650" y="194">5</text>
+      </g>
+     </svg>
+     <div class="map-key">
+      <span data-zh="{0}队友"><i class="key-member"></i>Agent</span>
+      <span data-zh="{0}声音留 5.5 秒"><i class="key-heard"></i>Sound · 5.5 s</span>
+      <span data-zh="{0}目击留 11 秒"><i class="key-seen"></i>Sight · 11 s</span>
+     </div>
+     <figcaption aria-live="polite"><b data-zh="态势示意图">Team map</b><span data-state="fresh" data-zh="1 号在左边听见脚步，3 号在右边看见有人。中间的路口被烟挡住了。">Agent 1 hears footsteps on the left. Agent 3 sees someone on the right. Smoke blocks the middle intersection.</span><span data-state="six" hidden data-zh="声音标记消失了。红色菱形变淡，表示这里已经六秒没看见人了。">The sound marker disappears. The red diamond fades as six seconds pass without a new sighting.</span><span data-state="twelve" hidden data-zh="目击记录也过期了。路口还有没有人，队员并不知道。">The sighting has expired too. The agents still don't know whether anyone is at the intersection.</span></figcaption>
+    </figure>
+    <p data-zh="图中采用的设置是声音线索保留 5.5 秒，目击记录保留 11 秒。时间越久，队员越少依赖这条消息。{0}">In this example, sound markers last 5.5 seconds and sightings last 11. Agents give older reports less weight. <mark data-zh="标记消失只说明没有新消息，路口仍可能有人。">An expired marker means no new reports have come in. Someone could still be there.</mark></p>
+    <h3 id="harness" data-zh="用分层 Harness 协调全队行动">How a layered harness coordinates the team</h3>
+    <p data-zh="我们用 763 场职业比赛的记录训练指挥模型，让它根据比分、时间和队员手里的钱决定买什么、去哪儿集合。全队分工每秒更新一次就够了。队员走到墙边，却等不了一秒才拐弯。">We trained the team leader on records from 763 professional matches. It uses the score, time and available money to decide what to buy and where to meet. Updating roles once a second works for the team. An agent approaching a wall needs to turn much sooner.</p>
+    <p data-zh="指挥定目标，小组互报进度，队员自己选路。普通消息可以等当前动作完成，紧急变化可以打断旧安排，过时的消息直接丢弃。">The leader sets a goal, small groups share updates, and each agent picks a route. Routine messages wait until the current action ends. Urgent news can interrupt the plan. Outdated messages get discarded.</p>
+    <figure class="tech-demo" id="harness-demo" data-step="detour" aria-label="How the team coordinates decisions at different levels" data-zh-label="分层 Harness 示意图">
+     <div class="demo-controls" role="group" aria-label="See how different messages affect Agent 1" data-zh-label="查看不同消息怎样影响 1 号的动作">
+      <button data-state="normal" aria-pressed="false" data-zh="正常集合">Meet up</button>
+      <button data-state="detour" aria-pressed="true" data-zh="临时改道">Detour</button>
+      <button data-state="late" aria-pressed="false" data-zh="旧消息迟到">Late update</button>
+     </div>
+     <svg class="illustration" viewBox="0 0 720 530" role="img" aria-label="The team picks a meeting point, a group shares updates, and the system prioritizes them. Agent 1 decides how to move. The team reviews the log after the match." data-zh-label="全队定集合点，小组协调，程序把消息排好顺序，最后由 1 号决定动作。赛后才检查记录。">
+      <defs>
+       <g id="row" stroke="#14151e" stroke-width="4" stroke-linejoin="round">
+        <rect x="24" y="5" width="366" height="76" rx="13" fill="#14151e"/>
+        <rect x="21" width="366" height="76" rx="13" fill="currentColor"/>
+        <path fill="#151923" d="M33 0H156L142 76H33Q21 76 21 64V12Q21 0 33 0Z"/>
+       </g>
+       <path id="down" d="M-7 0H7V10H18L0 27-18 10H-7Z" fill="#14151e"/>
+       <pattern id="keys" width="18" height="14" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="15" height="11" rx="2" fill="#fff" stroke="#121319" stroke-width="2"/></pattern>
+      </defs>
+      <rect width="720" height="530" fill="#edf3ff"/><rect width="720" height="530" fill="url(#floor-dots)"/>
+      <path d="M530 0L427 429H720V0Z" fill="#ffce21"/>
+      <path d="M576 0L610 171 720 22V75L633 198 720 158V202L646 230 720 250V321L599 272 488 388 510 308 440 306 449 269 563 229 500 128 511 71 580 179Z" fill="#fff1a8"/>
+      <use href="#row" y="22" color="#fffef8"/><use href="#down" x="204" y="101"/>
+      <use href="#row" y="130" color="#fffef8"/><use href="#down" x="204" y="209"/>
+      <use href="#row" y="238" color="#ffcf22"/><use href="#down" x="204" y="317"/>
+      <use href="#row" y="346" color="#1a43db"/>
+      <g fill="#fff" text-anchor="middle" font-size="27">
+       <text x="85" y="69" data-zh="全队">Team</text><text x="85" y="177" data-zh="小组">Group</text>
+       <text x="85" y="285" data-zh="排顺序">Priority</text><text x="85" y="393" data-zh="1 号">Agent 1</text>
+      </g>
+      <g text-anchor="middle">
+       <text x="268" y="69" data-zh="路口集合">Meet at corner</text>
+       <g data-state="normal" hidden>
+        <text x="268" y="177" data-zh="队友已到">We're here</text>
+        <text x="268" y="285" data-zh="按原计划">As planned</text>
+        <text x="268" y="393" fill="white" data-zh="向前走">Go straight</text>
+       </g>
+       <g data-state="detour">
+        <text x="268" y="177" data-zh="前面不通">Road blocked</text>
+        <text x="268" y="285" data-zh="先听新消息">New alert first</text>
+        <text x="268" y="393" fill="white" data-zh="拐进小巷">Take the alley</text>
+       </g>
+       <g data-state="late" hidden>
+        <text x="268" y="177" data-zh="旧消息到达">Old message</text>
+        <text x="268" y="285" data-zh="忽略旧消息">Ignore it</text>
+        <text x="268" y="393" fill="white" data-zh="沿小巷走">Stay in alley</text>
+       </g>
+      </g>
+      <path d="M397 375H428V361L456 384 428 407V393H397Z" fill="#1a43db" stroke="#131620" stroke-width="3.5" stroke-linejoin="round"/>
+      <g stroke="#14151e" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M458 27Q555 10 672 22Q699 24 698 50L696 89Q696 107 674 107L579 109 545 136 552 110 452 118Q423 120 423 96V53Q423 30 458 27Z" fill="#fff"/>
+       <g text-anchor="middle" stroke="none" font-size="30">
+        <text x="561" y="79" data-state="normal" hidden data-zh="我马上到！">On my way!</text>
+        <text x="561" y="79" data-state="detour" data-zh="我绕过去！">I'll go around!</text>
+        <text x="561" y="79" data-state="late" hidden data-zh="不用掉头！">No U-turn!</text>
+       </g>
+       <path d="M667 158L693 136M676 180L707 175M463 191L438 179M468 170L453 151" stroke-width="7"/>
+       <path d="M525 332Q538 245 600 240Q663 245 676 351L649 393H520Z" fill="#fffdf3"/>
+       <path d="M613 279Q625 315 607 351L668 353 647 281" fill="#c2cfe9" stroke="none"/>
+       <path d="M562 287H605L596 335H551Z" fill="#1d49d7"/>
+       <text x="578" y="322" fill="white" stroke="none" text-anchor="middle">1</text>
+       <path d="M536 250Q592 287 661 236L696 277 672 272 677 291 641 274Q562 303 536 250" fill="#1d49d7"/>
+       <use href="#bot-head" transform="translate(578 211) rotate(-7) scale(-1.52 1.5)"/>
+       <path d="M529 289Q499 296 506 347H534L545 304M643 288Q684 309 667 355L633 348 626 308" fill="#fffdf3"/>
+       <path d="M498 322H536V351H497ZM635 320L673 327 669 351 630 344Z" fill="#2149d6"/>
+       <path d="M463 361H726V437H440Z" fill="#efbd7e"/>
+       <path fill="#263659" d="M489 363H606L627 403V412H469V403Z"/>
+       <path d="M488 354H605L627 403H469Z" fill="#a8bddf"/>
+       <path d="M495 361H600L613 395H483Z" fill="url(#keys)" stroke-width="2"/>
+       <path d="M521 389H574V396H521Z" fill="white" stroke-width="2"/>
+       <path d="M639 387Q631 359 657 357Q683 354 686 387V397Q666 406 639 399Z" fill="#244fd3"/>
+       <path d="M496 334Q475 348 489 371Q496 379 505 369Q514 377 523 369Q535 379 542 367Q546 354 532 336ZM631 342Q614 352 627 369L638 366Q649 378 656 366Q665 373 673 365Q676 349 662 343Z" fill="#fffdf3"/>
+       <path d="M506 358L505 368M523 358V368M638 358V365M654 358L656 366" stroke-width="3"/>
+      </g>
+      <path d="M0 440H720V530H0Z" fill="#fffef8"/><path d="M0 440H720" stroke="#14151e" stroke-width="4" stroke-dasharray="12 8"/>
+      <g stroke="#14151e" stroke-linejoin="round" stroke-width="3.5" transform="rotate(-7 59 485)">
+       <rect x="38" y="463" width="43" height="48" rx="4" fill="#ffcb19"/>
+       <rect x="48" y="458" width="23" height="11" rx="3" fill="white"/>
+       <path d="M47 480H71M47 489H71M47 498H61"/>
+      </g>
+      <text x="104" y="495" fill="#1842ce" data-zh="赛后回看">Review</text>
+      <text x="261" y="495" font-size="26" data-zh="收到什么消息？当时按了什么键？">Which messages? Which keys?</text>
+     </svg>
+     <figcaption aria-live="polite"><b data-zh="分工示意图">Team roles</b><span data-state="normal" hidden data-zh="全队约好在路口集合。听说队友已经到了，1 号决定继续往前走。">The team plans to meet at the corner. Agent 1 hears that teammates are there and keeps going straight.</span><span data-state="detour" data-zh="队友说前面不通。集合地点没变，1 号自己选了条小巷绕过去。">A teammate reports a blocked road. The meeting point stays the same. Agent 1 takes a side alley.</span><span data-state="late" hidden data-zh="拐进小巷后，1 号才收到先前发出的「走大路」。消息已过时，1 号继续走小巷。">An earlier message to take the main road arrives after Agent 1 has turned. It's out of date, so the agent stays in the alley.</span></figcaption>
+    </figure>
+   </section>
+   <section id="results">
+    <h2 data-zh="版本迭代与战绩">DUST by version</h2>
+    <p data-zh="同样对阵专家电脑人，V10 打了 31 场，赢了 29 场。到了 V12，队员的动作更像真人了，却常常来不及完成目标，39 场只赢了 1 场。">Against Expert bots, V10 won 29 of 31 matches. V12 moved more naturally but often ran out of time. It won just one of 39 matches.</p>
+    <div class="version-nav">
+     <nav aria-label="Jump to version" data-zh-label="跳到版本"><a href="#v1">V1–6</a><a href="#v7">V7–11</a><a href="#v12">V12–13.3</a></nav>
+     <button type="button" id="show-all" aria-controls="releases" aria-expanded="false" hidden>Expand all</button>
+    </div>
+    <div id="releases">
+     <details class="release" id="v1">
+      <summary>
+       <span class="version">V1</span>
+       <span class="change">
+        <strong data-zh="五名队员各看自己的屏幕">Five agents, five first-person views</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="GameScaling 0.8B，画面直接转成键鼠动作">GameScaling 0.8B, from frames to controls</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="一批训练数据含 70,405 段画面和操作记录">70,405 clips with actions in one training set</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="早期测试 · 困难电脑人">Early test · Hard bots</small><b data-zh="4 战全胜">4 wins in 4</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="早期纯视觉测试中，我们把三次训练得到的模型合成一个。对手是困难级电脑人，四场比分为 13–4、13–8、13–2、13–7，共拿下 73 个回合中的 52 个（71.2%）。">We combined the weights from three training runs. In this early vision-only test against Hard bots, DUST won 13–4, 13–8, 13–2 and 13–7, taking 52 of 73 rounds (71.2%).</p>
+       
+      </div>
+     </details>
+     <details class="release" id="v2">
+      <summary>
+       <span class="version">V2</span>
+       <span class="change">
+        <strong data-zh="增加训练片段，首次对阵真人">More training clips and a test against people</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="GameScaling 0.8B，另测 2B 模型">GameScaling 0.8B, with a separate 2B trial</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="对照实验从 3,251 段逐步增加到 26,013 段">From 3,251 to 26,013 clips in a separate study</span></span>
+       </span>
+       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="0–13">0–13</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="在沙城 II 的线上匹配中，队伍没能拿下一分，单场最多淘汰 12 人次。数据量实验单独进行，用同一个 0.8B 模型比较四种训练集规模。">DUST failed to take a round on Dust II, with a team high of 12 eliminations in one match. The separate training study tested four dataset sizes with the same 0.8B model.</p>
+       
+      </div>
+     </details>
+     <details class="release" id="v3">
+      <summary>
+       <span class="version">V3</span>
+       <span class="change">
+        <strong data-zh="把画面识别和移动分开">Separate vision and movement</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="YOLOv10 识别人物，移动模型单独选路">YOLOv10 for players and a separate movement model</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="视觉训练加入真人外观和容易认错的背景">Added player skins and misleading backgrounds</span></span>
+       </span>
+       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="9 胜 1 负">9W 1L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="V3.2 在防守时拿到了对真人的第一分。V3.2 和 V3.4b 在沙城 II 单场最多淘汰 19 人次。另一组测试里，V3.5 在没训练过的核子危机打了十回合，胜率 90.0%，每阵亡一次平均淘汰 1.19 人。">V3.2 won the first round against human players on defense. The peak for V3.2 and V3.4b was 19 eliminations on Dust II. In a separate test, V3.5 won 90.0% of ten rounds on Nuke, a map it had never trained on, with 1.19 eliminations per death.</p>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="首个防守得分">First point on defense</span> <time>00:00</time></a></div>
+      </div>
+     </details>
+     <details class="release" id="v4">
+      <summary>
+       <span class="version">V4</span>
+       <span class="change">
+        <strong data-zh="全队共享位置，统一分工">One map and a plan for all five agents</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="加入 Qwen3.5-4B 指挥模型">Added a Qwen3.5-4B team leader</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="763 场职业比赛，首批指挥训练样本 57,120 条">763 pro matches, 57,120 initial team decisions</span></span>
+       </span>
+       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="10 胜 0 负">10W 0L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="V4.4 在进攻时拿到了对真人的第一分。V4.4 和 V4.7 在沙城 II 单场最多淘汰 24 人次。离线测试中，V4.3a 在沙城 II 进攻十回合全胜。另一次连续打了 80 回合，65 胜 15 负（81.3%）。">V4.4 scored the first point on offense against people. The team high for V4.4 and V4.7 was 24 eliminations on Dust II. Offline, V4.3a swept ten rounds on offense there. A separate 80-round test ended 65–15 (81.3%).</p>
+       <table><caption data-zh="专家电脑人，每组十回合">Expert bots, ten rounds per test</caption><thead><tr><th data-zh="地图">Map</th><th data-zh="版本">Version</th><th data-zh="胜–负">W–L</th><th data-zh="胜率">Win %</th><th data-zh="淘汰比">K/D</th></tr></thead><tbody><tr><th data-zh="沙城 II · 进攻">Dust II · Offense</th><td>V4.3a</td><td>10–0</td><td>100%</td><td>3.73</td></tr><tr><th data-zh="沙城 II · 防守">Dust II · Defense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.88</td></tr><tr><th data-zh="荒漠迷城 · 进攻">Mirage · Offense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.47</td></tr><tr><th data-zh="荒漠迷城 · 防守">Mirage · Defense</th><td>V4.3b</td><td>5–5</td><td>50.0%</td><td>1.85</td></tr><tr><th data-zh="远古遗迹*">Ancient*</th><td>V4.3b</td><td>8–2</td><td>80.0%</td><td>3.38</td></tr></tbody></table><small data-zh="* 这张地图没有用于训练。淘汰比指每阵亡一次平均淘汰的对手人数。">* The team never trained on Ancient. K/D means eliminations per death.</small>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="14"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="线上首个进攻得分">First point on offense</span> <time>00:14</time></a><a href="#replay" data-source="computer" data-seek="12"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="离线六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
+      </div>
+     </details>
+     <details class="release" id="v5">
+      <summary>
+       <span class="version">V5</span>
+       <span class="change">
+        <strong data-zh="把画面从 480p 提升到 720p">From 480p to 720p</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="YOLOv10x，同一画面看全景和局部">YOLOv10x on full frames and close-ups</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="补入 244 帧曾被误判为有人的空场景">Added 244 empty frames that fooled the detector</span></span>
+       </span>
+       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="分辨率提高后，模型能看清更远处的人，也会把地图中的道具当成人。我们从线上录像中找出这些画面，标明画面里没人。沙城 II 的单场最高淘汰数升到 31。">At higher resolution, the detector could see distant players but sometimes mistook scenery for people. We labeled those empty frames from online matches. The team high on Dust II rose to 31 eliminations.</p>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="30"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="拱门前的十秒">Ten seconds at the arch</span> <time>00:30</time></a></div>
+      </div>
+     </details>
+     <details class="release" id="v6">
+      <summary>
+       <span class="version">V6</span>
+       <span class="change">
+        <strong data-zh="跟职业选手学移动和避障">Learning movement from pro players</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="GRU 移动模型，另加视觉避障模型">A GRU movement model plus visual obstacle detection</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="400 多场职业比赛的移动记录">Movement records from over 400 pro matches</span></span>
+       </span>
+       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="3–13">3–13</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="小地图改为固定朝北，转身时也能确认自己的位置。V6.4 到 V6.9c 连续六场对真人拿分，仍未赢下整场。单场最多淘汰 35 人次（沙城 II）和 32 人次（荒漠迷城）。两段录像都提前结束，比赛记录显示比分分别从 1–5 变成 2–5、从 0–12 变成 1–12。">A north-up minimap helped agents track their position while turning. V6.4 through V6.9c scored in six straight matches against human players, without a match win. The team peaked at 35 eliminations on Dust II and 32 on Mirage. Both clips end early. Match logs confirm the scores went from 1–5 to 2–5 and from 0–12 to 1–12.</p>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="40"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第七回合">Round seven</span> <time>00:40</time></a><a href="#replay" data-source="human" data-seek="62"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="换边后得分">After switching sides</span> <time>01:02</time></a></div>
+      </div>
+     </details>
+     <details class="release" id="v7">
+      <summary>
+       <span class="version">V7</span>
+       <span class="change">
+        <strong data-zh="攻防双方分开学走位">Different movement models for each side</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="进攻、防守各训练一个 GRU">One GRU for offense and one for defense</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="职业选手移动片段，进攻 131,371 段，防守 115,989 段">131,371 offensive and 115,989 defensive clips</span></span>
+       </span>
+       <span class="outcomes"><span class="result test"><small data-zh="移动按键预测">Movement key accuracy</small><b data-zh="87.2% / 83.6%">87.2% / 83.6%</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="V7.7b 换边时会切换移动模型。两项数字依次是进攻和防守模型在验证集上猜对移动键的比例。这组记录没有单列整场战绩。">V7.7b switched movement models at halftime. The two figures measure how often each model predicted the recorded movement keys on held-out clips, offense first. The records give no separate match total.</p>
+       
+      </div>
+     </details>
+     <details class="release" id="v8-5">
+      <summary>
+       <span class="version">V8.5</span>
+       <span class="change">
+        <strong data-zh="选路时考虑楼层和队友的位置">Routes account for elevation and teammates</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="三维移动模型与 4B 指挥模型">A 3D movement model and a 4B team leader</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="指挥训练集含 72,000 对方案，双图各 36,000 对">72,000 plan comparisons, 36,000 per map</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 19 场">Expert bots · 19 games</small><b data-zh="13 胜 4 平 2 负">13W 4D 2L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="V8 开始区分地图上的不同楼层。到了 V8.5，训练指挥模型时还会比较同一局面下的两种安排。战绩来自沙城 II 和荒漠迷城的 19 场完整比赛，DUST 打进攻。">V8 introduced 3D maps. By V8.5 the team leader also learned by comparing two plans for the same situation. DUST played offense in 19 full matches on Dust II and Mirage.</p>
+       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>68.4%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>238–168</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>58.6%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>1.19</dd></div></dl>
+      </div>
+     </details>
+     <details class="release" id="v9">
+      <summary>
+       <span class="version">V9</span>
+       <span class="change">
+        <strong data-zh="学会在狭窄通道里给队友让路">Making room for teammates</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="V9.2 的攻防移动模型分别学习三维路线">V9.2 movement GRUs for both sides</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="双图同步保留五人轨迹，增加窄门、拥挤路段的比重">Synced team paths on two maps, with more weight on tight spaces</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="困难电脑人 · 10 场">Hard bots · 10 games</small><b data-zh="8 胜 1 平 1 负">8W 1D 1L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="把 V9 和 V9.2 移动模型装进 V8.5 队伍后，沙城 II 的 7 场打出 5 胜 1 平 1 负，荒漠迷城的 3 场全胜。对手均为困难级电脑人，与上方 19 场专家级比赛分开统计。">With V9 and V9.2 movement, the V8.5 team went 5W 1D 1L on Dust II and won all three matches on Mirage. These ten matches against Hard bots are separate from the 19 against Expert bots above.</p>
+       
+      </div>
+     </details>
+     <details class="release" id="v10">
+      <summary>
+       <span class="version">V10</span>
+       <span class="change">
+        <strong data-zh="把五种走位经验教给一个模型">Five models teach one movement model</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="519 万参数移动模型，Qwen3.5-4B 负责指挥">5.19M movement model and Qwen3.5-4B team leader</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="指挥训练新增 18,326 条样本">18,326 new examples for team decisions</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 31 场">Expert bots · 31 games</small><b data-zh="29 胜 1 平 1 负">29W 1D 1L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="五个模型分别示范不同场景中的移动，比赛时只用一个模型控制走位。V10 系列在沙城 II 的 16 场全胜，另有 15 场在荒漠迷城。总计 31 场，已包含下方 V10.6 的 5 场。">Five specialists demonstrated movement in different situations. One model handled movement in matches. V10 won all 16 matches on Dust II and played 15 more on Mirage. The 31 matches include all five V10.6 matches below.</p>
+       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>93.5%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>399–214</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>65.1%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>1.13</dd></div></dl>
+      </div>
+     </details>
+     <details class="release" id="v10-6">
+      <summary>
+       <span class="version">V10.6</span>
+       <span class="change">
+        <strong data-zh="只让一个程序控制转向">One controller handles turns</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="保留 V10 指挥，换用 V11 移动模型">V10 team leader with the V11 movement model</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="复查 5,500 多次原地转圈的记录">Reviewed over 5,500 incidents of spinning in place</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="计入 V10 · 5 场">Part of V10 · 5 games</small><b data-zh="5 胜 0 负">5W 0L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="队员转弯时，旧的导航程序也在调整视角。改为只让一套程序负责后，这组专家电脑人测试五场全胜。沙城 II 的比分为 13–5、13–6、13–8，荒漠迷城为 13–3、13–9。">The old navigation code was still moving the view while the agent turned. After the fix, this build won all five matches against Expert bots. Scores were 13–5, 13–6 and 13–8 on Dust II and 13–3 and 13–9 on Mirage.</p>
+       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>100.0%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>65–31</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>67.7%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>1.19</dd></div></dl>
+       <div class="examples"><a href="#replay" data-source="computer" data-seek="104"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="五人同步视角">All five views</span> <time>01:44</time></a><a href="#replay" data-source="computer" data-seek="132"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第 13 分">The 13th point</span> <time>02:12</time></a></div>
+      </div>
+     </details>
+     <details class="release" id="v11">
+      <summary>
+       <span class="version">V11</span>
+       <span class="change">
+        <strong data-zh="单独训练转向和绕障">Practicing turns and detours</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="沿用 519 万参数的 GRU，重训移动">Retrained the 5.19M movement GRU</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="一次训练约 1.05 亿步模拟移动">104.9M simulated steps in one training run</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 2 场试跑">Expert trial · 2 games</small><b data-zh="1 胜 1 平 0 负">1W 1D 0L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="V11 是移动模型的编号。V13 队伍试用它时，沙城 II 打出 13–6，荒漠迷城打出 12–12。这两场没有计入 V13 的 143 场直播记录。V10.6 也用过这套移动模型。">V11 names a movement model. In two trials with the V13 team, it won 13–6 on Dust II and drew 12–12 on Mirage. These two matches are separate from the 143 live matches. V10.6 also used V11 movement.</p>
+       
+      </div>
+     </details>
+     <details class="release" id="v12">
+      <summary>
+       <span class="version">V12</span>
+       <span class="change">
+        <strong data-zh="让转身和横移更接近真人">Smoother turns and sidesteps</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="约 549 万参数的键鼠模仿模型">A 5.49M model trained to imitate keyboard and mouse input</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="722 场职业比赛，约 3,547 万帧操作记录">722 pro matches and 35.47M frames of input data</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 39 场">Expert bots · 39 games</small><b data-zh="1 胜 1 平 37 负">1W 1D 37L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="队员在拐角反复横移，常常耗尽回合时间。这组测试里，主力配置一度连输 27 场。0.95 的淘汰与阵亡之比稍高于 V13 直播版的 0.92，整场胜率却低了近 70 个百分点。">Agents kept sidestepping at corners and often ran out of time. The main build lost 27 matches in a row. Its group recorded a K/D of 0.95, slightly higher than live V13's 0.92, yet its match win rate was nearly 70 percentage points lower.</p>
+       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>2.6%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>175–501</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>25.9%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>0.95</dd></div></dl>
+      </div>
+     </details>
+     <details class="release" id="v13">
+      <summary>
+       <span class="version">V13</span>
+       <span class="change">
+        <strong data-zh="直播版换回 V11 移动模型">The live team returns to V11 movement</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="V10 指挥与 V11 移动，保留平滑转向">V10 leader and V11 movement with smoother turns</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="复用两套已训练的模型，连续记录 2,911 回合">Reused trained models, logged 2,911 rounds of play</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 143 场">Expert bots · 143 games</small><b data-zh="103 胜 16 平 24 负">103W 16D 24L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="直播版在沙城 II 的整场胜率是 81.7%，在荒漠迷城是 62.5%。143 场是这套组合的比赛样本，单独统计，和下面重写的 V13.3 分开。">The live team won 81.7% of its matches on Dust II and 62.5% on Mirage. These 143 matches measure the live build alone. The rewritten V13.3 team had a separate test.</p>
+       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>72.0%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>1749–1162</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>60.1%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>0.92</dd></div></dl>
+       <div class="examples"><a href="#replay" data-source="computer" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第一回合">Opening round</span> <time>00:00</time></a><a href="#replay" data-source="computer" data-seek="60"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="守住 B 点">Holding B</span> <time>01:00</time></a></div>
+      </div>
+     </details>
+     <details class="release" id="v13-3">
+      <summary>
+       <span class="version">V13.3</span>
+       <span class="change">
+        <strong data-zh="五个模型协作，一次只发一套指令">Five models share a single decision process</strong>
+        <span><b data-zh="模型">Model</b><span data-zh="YOLO 识别、画面复核、4B 指挥、行动与移动模型">YOLO, a verifier, a 4B leader, action and movement models</span></span>
+        <span><b data-zh="数据">Data</b><span data-zh="动作判断训练集含 32,898 段比赛样本和 7,239 段实测样本">32,898 match clips and 7,239 live examples for the action model</span></span>
+       </span>
+       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 10 场">Expert bots · 10 games</small><b data-zh="8 胜 2 负">8W 2L</b></span></span>
+       <span class="fold" aria-hidden="true"></span>
+      </summary>
+      <div class="record">
+       <p data-zh="每次决策只能用当时已经收到的信息，最后由一个程序发出按键和鼠标动作。这组测试只在沙城 II 进行，不能用它代表两张地图的表现。">Each decision can use only information available at that moment. One program sends the final keystrokes and mouse movements. All ten matches were on Dust II.</p>
+       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>80.0%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>122–87</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>58.4%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>0.67</dd></div></dl>
+      </div>
+     </details>
+    </div>
+    <p class="caption" data-zh="模型和数据只列本版的主要变化。0.8B 表示 8 亿参数，4B 表示 40 亿参数。训练样本、复盘记录与实测场次分别计数。整场胜率的分母包含平局，淘汰与阵亡之比表示每阵亡一次平均淘汰多少名对手。">Model sizes use B for billions of parameters and M for millions. Training examples, review logs and test matches are counted separately. Match win rates include draws in the denominator. K/D is eliminations per death.</p>
+   </section>
+  </article>
+ </div>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="40" height="35"><span>DUST</span></a><span data-zh="开发手记 · 2026.12.15">Dev notes · Dec 15, 2026</span><a href="#top" data-zh="回到顶部">Back to top</a></div></footer>
+</body>
+</html>
