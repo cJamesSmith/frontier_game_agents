@@ -48,7 +48,7 @@
    <h1><span class="tagline" data-zh="第一个{0}的">Our First <em data-zh="纯视觉{0}">Vision-Only<svg viewBox="0 0 184 16" aria-hidden="true"><path fill="currentColor" d="M0 10C42 1 143 -2 183 4L172 8 180 10Q79 6 12 16L15 13 3 15 7 11Z"/></svg></em></span><span lang="en">5v5 CS2 Agent</span></h1>
    <p data-zh="这是我们第一次让五个 AI 组队打 CS2。{0}每个 AI 只看自己的屏幕，独立操作键鼠。">Five AI agents play CS2 as a team.<br> Each controls its own keyboard and mouse using only what it sees on its screen.</p>
    <div class="actions">
-    <a class="action watch" href="#replay" data-seek="0" data-source="human" data-zh="{0}线上集锦{1}"><svg class="ic"><use href="#play"/></svg>Watch clips<small>01:20</small></a>
+    <a class="action watch" href="#replay" data-seek="0" data-source="computer" data-zh="{0}实战集锦{1}"><svg class="ic"><use href="#play"/></svg>Watch clips<small>02:24</small></a>
     <a class="action read" href="#article" data-zh="{0}阅读正文"><svg class="ic"><use href="#book"/></svg>Read article</a>
    </div>
   </div>
@@ -63,29 +63,20 @@
      <path fill="#141418" d="m10 16 4-7 5-1-4 7zm13-2 4-8 5-1-4 8zm13-3 4-7 5-1-4 7z"/>
      <path fill="#141418" d="m23 29 8 4.5-8 4.5z"/>
     </g></svg>Highlights</h2>
-   <div class="film-tabs" role="group" aria-label="Choose an opponent" data-zh-label="选择对手">
-    <button data-film="human" aria-controls="human" aria-pressed="true" data-zh="线上对真人 {0}">Online vs. players <small>01:20</small></button>
-    <button data-film="computer" aria-controls="computer" aria-pressed="false" data-zh="离线对电脑人 {0}">Offline vs. bots <small>02:24</small></button>
-   </div>
    <a class="download" href="#replay"><svg class="ic"><use href="#download"/></svg>Download</a>
   </div>
   <div class="screen">
    <div class="stage">
-    <video id="human" controls playsinline preload="none" width="1280" height="720" data-duration="01:20" poster="media/online.webp" src="media/online-en.mp4" data-zh-src="media/online.mp4" aria-label="DUST online against human players, five clips" data-zh-label="DUST 线上对真人，五段比赛集锦"></video>
-    <video id="computer" controls playsinline preload="none" width="1280" height="720" data-duration="02:24" poster="media/poster.webp" src="media/reel-en.mp4" data-zh-src="media/reel.mp4" aria-label="DUST offline against Expert bots, thirteen clips" hidden data-zh-label="DUST 离线对专家电脑人，十三段比赛集锦"></video>
+    <video id="computer" controls playsinline preload="none" width="1280" height="720" data-duration="02:24" poster="media/poster.webp" src="media/reel-en.mp4" data-zh-src="media/reel.mp4" aria-label="DUST offline against Expert bots, thirteen clips" data-zh-label="DUST 离线对专家电脑人，十三段比赛集锦"></video>
     <button class="bigplay" aria-label="Play highlights" hidden><svg class="ic"><use href="#play"/></svg></button>
-    <span class="on-film">01:20</span>
+    <span class="on-film">02:24</span>
    </div>
    <div class="playlist">
-    <div class="queue-title" data-zh="{0}片段目录 {1}"><svg class="ic"><use href="#list"/></svg>Chapters <span id="counter">01 / 05</span></div>
+    <div class="queue-title" data-zh="{0}片段目录 {1}"><svg class="ic"><use href="#list"/></svg>Chapters <span id="counter">01 / 13</span></div>
     <div id="chapters" role="group" aria-label="Choose a chapter" data-zh-label="选择视频片段"></div>
    </div>
   </div>
-  <div class="caption" data-caption="human">
-   <p data-zh="五段录像都来自官方线上匹配，对手是真人。{0} 看防守拿下第一分，{1} 看进攻拿下第一分。">All five clips come from official matchmaking against human players. Watch DUST win its first round on defense at <a href="#replay" data-source="human" data-seek="0">00:00</a> and on offense at <a href="#replay" data-source="human" data-seek="14">00:14</a>.</p>
-   <p data-zh="{0} 和 {1} 两段都没拍到回合结束。{2}显示，两次都是一名 AI 在同一回合拿到「五杀」。">The clips at <a href="#replay" data-source="human" data-seek="40">00:40</a> and <a href="#replay" data-source="human" data-seek="62">01:02</a> cut off before the rounds end. The <a href="#replay" data-source="human" data-seek="74" data-zh="片尾的比赛记录">match logs at the end</a> confirm that in each round, one agent eliminated all five opponents.</p>
-  </div>
-  <p class="caption" data-caption="computer" hidden data-zh="这 13 段的对手都是最高难度的电脑人。{0} 是早期只打十个回合的测试，其余来自完整的五对五比赛。{1} 起，五名队员的画面会一起出现。">All 13 clips are against bots on Expert, the highest difficulty. The clip at <a href="#replay" data-seek="12">00:12</a> comes from an early ten-round test. The rest are from full 5v5 matches. At <a href="#replay" data-seek="104">01:44</a>, you can see all five screens in sync.</p>
+  <p class="caption" data-caption="computer" data-zh="这 13 段的对手都是最高难度的电脑人。{0} 是早期只打十个回合的测试，其余来自完整的五对五比赛。{1} 起，五名队员的画面会一起出现。">All 13 clips are against bots on Expert, the highest difficulty. The clip at <a href="#replay" data-seek="12">00:12</a> comes from an early ten-round test. The rest are from full 5v5 matches. At <a href="#replay" data-seek="104">01:44</a>, you can see all five screens in sync.</p>
  </section>
  <div class="reading wrap" id="article">
   <aside>
@@ -519,7 +510,6 @@
       </summary>
       <div class="record">
        <p data-zh="V3.2 在防守时拿到了对真人的第一分。V3.2 和 V3.4b 在沙城 II 单场最多淘汰 19 人次。另一组测试里，V3.5 在没训练过的核子危机打了十回合，胜率 90.0%，每阵亡一次平均淘汰 1.19 人。">V3.2 won the first round against human players on defense. The peak for V3.2 and V3.4b was 19 eliminations on Dust II. In a separate test, V3.5 won 90.0% of ten rounds on Nuke, a map it had never trained on, with 1.19 eliminations per death.</p>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="首个防守得分">First point on defense</span> <time>00:00</time></a></div>
       </div>
      </details>
      <details class="release" id="v4">
@@ -536,7 +526,7 @@
       <div class="record">
        <p data-zh="V4.4 在进攻时拿到了对真人的第一分。V4.4 和 V4.7 在沙城 II 单场最多淘汰 24 人次。离线测试中，V4.3a 在沙城 II 进攻十回合全胜。另一次连续打了 80 回合，65 胜 15 负（81.3%）。">V4.4 scored the first point on offense against people. The team high for V4.4 and V4.7 was 24 eliminations on Dust II. Offline, V4.3a swept ten rounds on offense there. A separate 80-round test ended 65–15 (81.3%).</p>
        <table><caption data-zh="专家电脑人，每组十回合">Expert bots, ten rounds per test</caption><thead><tr><th data-zh="地图">Map</th><th data-zh="版本">Version</th><th data-zh="胜–负">W–L</th><th data-zh="胜率">Win %</th><th data-zh="淘汰比">K/D</th></tr></thead><tbody><tr><th data-zh="沙城 II · 进攻">Dust II · Offense</th><td>V4.3a</td><td>10–0</td><td>100%</td><td>3.73</td></tr><tr><th data-zh="沙城 II · 防守">Dust II · Defense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.88</td></tr><tr><th data-zh="荒漠迷城 · 进攻">Mirage · Offense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.47</td></tr><tr><th data-zh="荒漠迷城 · 防守">Mirage · Defense</th><td>V4.3b</td><td>5–5</td><td>50.0%</td><td>1.85</td></tr><tr><th data-zh="远古遗迹*">Ancient*</th><td>V4.3b</td><td>8–2</td><td>80.0%</td><td>3.38</td></tr></tbody></table><small data-zh="* 这张地图没有用于训练。淘汰比指每阵亡一次平均淘汰的对手人数。">* The team never trained on Ancient. K/D means eliminations per death.</small>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="14"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="线上首个进攻得分">First point on offense</span> <time>00:14</time></a><a href="#replay" data-source="computer" data-seek="12"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="离线六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
+       <div class="examples"><a href="#replay" data-source="computer" data-seek="12"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="离线六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
       </div>
      </details>
      <details class="release" id="v5">
@@ -552,7 +542,6 @@
       </summary>
       <div class="record">
        <p data-zh="分辨率提高后，模型能看清更远处的人，也会把地图中的道具当成人。我们从线上录像中找出这些画面，标明画面里没人。沙城 II 的单场最高淘汰数升到 31。">At higher resolution, the detector could see distant players but sometimes mistook scenery for people. We labeled those empty frames from online matches. The team high on Dust II rose to 31 eliminations.</p>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="30"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="拱门前的十秒">Ten seconds at the arch</span> <time>00:30</time></a></div>
       </div>
      </details>
      <details class="release" id="v6">
@@ -568,7 +557,6 @@
       </summary>
       <div class="record">
        <p data-zh="小地图改为固定朝北，转身时也能确认自己的位置。V6.4 到 V6.9c 连续六场对真人拿分，仍未赢下整场。单场最多淘汰 35 人次（沙城 II）和 32 人次（荒漠迷城）。两段录像都提前结束，比赛记录显示比分分别从 1–5 变成 2–5、从 0–12 变成 1–12。">A north-up minimap helped agents track their position while turning. V6.4 through V6.9c scored in six straight matches against human players, without a match win. The team peaked at 35 eliminations on Dust II and 32 on Mirage. Both clips end early. Match logs confirm the scores went from 1–5 to 2–5 and from 0–12 to 1–12.</p>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="40"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第七回合">Round seven</span> <time>00:40</time></a><a href="#replay" data-source="human" data-seek="62"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="换边后得分">After switching sides</span> <time>01:02</time></a></div>
       </div>
      </details>
      <details class="release" id="v7">

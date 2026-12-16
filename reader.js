@@ -81,13 +81,6 @@ addEventListener("load", updateReading);
 
 // Inline chapter data keeps file:// playback independent of fetch permissions.
 const films = {
-  human: [
-    ["net32", 0, "防守第一分", "Dust2", "V3.2"],
-    ["net44", 14, "进攻第一分", "Dust2", "V4.4"],
-    ["net57", 30, "拱门前的十秒", "Mirage", "V5.7"],
-    ["net64", 40, "从隧道到 B 点", "Dust2", "V6.4"],
-    ["net69", 62, "换边后的第一回合", "Dust2", "V6.9c"],
-  ],
   computer: [
     ["mir_01", 0, "第一回合，险胜", "Mirage", "V13"],
     ["d2_00", 12, "六秒五杀", "Dust2", "V4.3a"],
@@ -115,8 +108,6 @@ const list = $("#chapters");
 let video, cuts, previous;
 
 const englishTitles = {
-  net32: "First point on defense", net44: "First point on offense",
-  net57: "Ten seconds at the arch", net64: "Tunnels to B", net69: "After the side switch",
   mir_01: "A close first round", d2_00: "Five in six seconds",
   d2_01: "Only 9 HP left", d2_02: "A teammate reaches B",
   d2_07: "From the doors to A", d2_06: "Five on Short",
@@ -150,7 +141,7 @@ function selectEdition() {
 
 function translateFilm() {
   const english = root.lang === "en";
-  const name = video.id === "human" ? "Online" : "Offline";
+  const name = "Offline";
   localVideo.href = video.src;
   if (localVideo.protocol === "file:") {
     localVideo.target = "_blank";
@@ -227,7 +218,7 @@ for (const player of players) {
     player.addEventListener(event, () => { if (player === video) markChapter(); });
 }
 selectEdition();
-selectFilm("human");
+selectFilm("computer");
 bigPlay.onclick = () => playFrom(0);
 $$("[data-film]").forEach(btn => btn.onclick = () => selectFilm(btn.dataset.film));
 document.addEventListener("click", event => {
