@@ -485,15 +485,14 @@
       <summary>
        <span class="version">V2</span>
        <span class="change">
-        <strong data-zh="增加训练片段，首次对阵真人">More training clips and a test against people</strong>
+        <strong data-zh="增加训练片段">More training clips</strong>
         <span><b data-zh="模型">Model</b><span data-zh="GameScaling 0.8B，另测 2B 模型">GameScaling 0.8B, with a separate 2B trial</span></span>
         <span><b data-zh="数据">Data</b><span data-zh="对照实验从 3,251 段逐步增加到 26,013 段">From 3,251 to 26,013 clips in a separate study</span></span>
        </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="0–13">0–13</b></span></span>
        <span class="fold" aria-hidden="true"></span>
       </summary>
       <div class="record">
-       <p data-zh="在沙城 II 的线上匹配中，队伍没能拿下一分，单场最多淘汰 12 人次。数据量实验单独进行，用同一个 0.8B 模型比较四种训练集规模。">DUST failed to take a round on Dust II, with a team high of 12 eliminations in one match. The separate training study tested four dataset sizes with the same 0.8B model.</p>
+       <p data-zh="用同一个 0.8B 模型比较四种训练集规模。">We compared four training set sizes with the same 0.8B model.</p>
        
       </div>
      </details>
@@ -505,11 +504,11 @@
         <span><b data-zh="模型">Model</b><span data-zh="YOLOv10 识别人物，移动模型单独选路">YOLOv10 for players and a separate movement model</span></span>
         <span><b data-zh="数据">Data</b><span data-zh="视觉训练加入真人外观和容易认错的背景">Added player skins and misleading backgrounds</span></span>
        </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="9 胜 1 负">9W 1L</b></span></span>
+       <span class="outcomes"><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="9 胜 1 负">9W 1L</b></span></span>
        <span class="fold" aria-hidden="true"></span>
       </summary>
       <div class="record">
-       <p data-zh="V3.2 在防守时拿到了对真人的第一分。V3.2 和 V3.4b 在沙城 II 单场最多淘汰 19 人次。另一组测试里，V3.5 在没训练过的核子危机打了十回合，胜率 90.0%，每阵亡一次平均淘汰 1.19 人。">V3.2 won the first round against human players on defense. The peak for V3.2 and V3.4b was 19 eliminations on Dust II. In a separate test, V3.5 won 90.0% of ten rounds on Nuke, a map it had never trained on, with 1.19 eliminations per death.</p>
+       <p data-zh="V3.5 在没训练过的核子危机打了十回合，胜率 90.0%，每阵亡一次平均淘汰 1.19 人。">V3.5 won 90.0% of ten rounds on Nuke, a map it had never trained on, with 1.19 eliminations per death.</p>
       </div>
      </details>
      <details class="release" id="v4">
@@ -520,11 +519,11 @@
         <span><b data-zh="模型">Model</b><span data-zh="加入 Qwen3.5-4B 指挥模型">Added a Qwen3.5-4B team leader</span></span>
         <span><b data-zh="数据">Data</b><span data-zh="763 场职业比赛，首批指挥训练样本 57,120 条">763 pro matches, 57,120 initial team decisions</span></span>
        </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="10 胜 0 负">10W 0L</b></span></span>
+       <span class="outcomes"><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="10 胜 0 负">10W 0L</b></span></span>
        <span class="fold" aria-hidden="true"></span>
       </summary>
       <div class="record">
-       <p data-zh="V4.4 在进攻时拿到了对真人的第一分。V4.4 和 V4.7 在沙城 II 单场最多淘汰 24 人次。离线测试中，V4.3a 在沙城 II 进攻十回合全胜。另一次连续打了 80 回合，65 胜 15 负（81.3%）。">V4.4 scored the first point on offense against people. The team high for V4.4 and V4.7 was 24 eliminations on Dust II. Offline, V4.3a swept ten rounds on offense there. A separate 80-round test ended 65–15 (81.3%).</p>
+       <p data-zh="离线测试中，V4.3a 在沙城 II 进攻十回合全胜。另一次连续打了 80 回合，65 胜 15 负（81.3%）。">V4.3a swept ten rounds on offense on Dust II. A separate 80-round test ended 65–15 (81.3%).</p>
        <table><caption data-zh="专家电脑人，每组十回合">Expert bots, ten rounds per test</caption><thead><tr><th data-zh="地图">Map</th><th data-zh="版本">Version</th><th data-zh="胜–负">W–L</th><th data-zh="胜率">Win %</th><th data-zh="淘汰比">K/D</th></tr></thead><tbody><tr><th data-zh="沙城 II · 进攻">Dust II · Offense</th><td>V4.3a</td><td>10–0</td><td>100%</td><td>3.73</td></tr><tr><th data-zh="沙城 II · 防守">Dust II · Defense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.88</td></tr><tr><th data-zh="荒漠迷城 · 进攻">Mirage · Offense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.47</td></tr><tr><th data-zh="荒漠迷城 · 防守">Mirage · Defense</th><td>V4.3b</td><td>5–5</td><td>50.0%</td><td>1.85</td></tr><tr><th data-zh="远古遗迹*">Ancient*</th><td>V4.3b</td><td>8–2</td><td>80.0%</td><td>3.38</td></tr></tbody></table><small data-zh="* 这张地图没有用于训练。淘汰比指每阵亡一次平均淘汰的对手人数。">* The team never trained on Ancient. K/D means eliminations per death.</small>
        <div class="examples"><a href="#replay" data-source="computer" data-seek="12"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="离线六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
       </div>
@@ -537,11 +536,10 @@
         <span><b data-zh="模型">Model</b><span data-zh="YOLOv10x，同一画面看全景和局部">YOLOv10x on full frames and close-ups</span></span>
         <span><b data-zh="数据">Data</b><span data-zh="补入 244 帧曾被误判为有人的空场景">Added 244 empty frames that fooled the detector</span></span>
        </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span></span>
        <span class="fold" aria-hidden="true"></span>
       </summary>
       <div class="record">
-       <p data-zh="分辨率提高后，模型能看清更远处的人，也会把地图中的道具当成人。我们从线上录像中找出这些画面，标明画面里没人。沙城 II 的单场最高淘汰数升到 31。">At higher resolution, the detector could see distant players but sometimes mistook scenery for people. We labeled those empty frames from online matches. The team high on Dust II rose to 31 eliminations.</p>
+       <p data-zh="分辨率提高后，模型能看清更远处的人，也会把地图中的道具当成人。我们找出这些画面，标明画面里没人。">At higher resolution, the detector could see distant players but sometimes mistook scenery for people. We labeled those empty frames.</p>
       </div>
      </details>
      <details class="release" id="v6">
@@ -552,11 +550,10 @@
         <span><b data-zh="模型">Model</b><span data-zh="GRU 移动模型，另加视觉避障模型">A GRU movement model plus visual obstacle detection</span></span>
         <span><b data-zh="数据">Data</b><span data-zh="400 多场职业比赛的移动记录">Movement records from over 400 pro matches</span></span>
        </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="3–13">3–13</b></span></span>
        <span class="fold" aria-hidden="true"></span>
       </summary>
       <div class="record">
-       <p data-zh="小地图改为固定朝北，转身时也能确认自己的位置。V6.4 到 V6.9c 连续六场对真人拿分，仍未赢下整场。单场最多淘汰 35 人次（沙城 II）和 32 人次（荒漠迷城）。两段录像都提前结束，比赛记录显示比分分别从 1–5 变成 2–5、从 0–12 变成 1–12。">A north-up minimap helped agents track their position while turning. V6.4 through V6.9c scored in six straight matches against human players, without a match win. The team peaked at 35 eliminations on Dust II and 32 on Mirage. Both clips end early. Match logs confirm the scores went from 1–5 to 2–5 and from 0–12 to 1–12.</p>
+       <p data-zh="小地图改为固定朝北，转身时也能确认自己的位置。">A north-up minimap helped agents track their position while turning.</p>
       </div>
      </details>
      <details class="release" id="v7">
